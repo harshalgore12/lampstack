@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Post – WordPress on AWS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: #0a0f1e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    padding: 40px 20px;
+  }
+
+  .card {
+    background: linear-gradient(145deg, #0d1b2a 0%, #112240 60%, #0a1628 100%);
+    border: 1px solid rgba(100,180,255,0.18);
+    border-radius: 20px;
+    max-width: 680px;
+    width: 100%;
+    padding: 44px 48px 40px;
+    box-shadow: 0 0 80px rgba(0,120,255,0.12), 0 40px 80px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,120,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(255,153,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,120,255,0.12);
+    border: 1px solid rgba(0,120,255,0.35);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64b5f6;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .badge span { font-size: 16px; }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #e8f4ff;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  h1 em { font-style: normal; color: #ff9900; }
+
+  .subtitle {
+    font-size: 14px;
+    color: #8bafc9;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(100,180,255,0.25), transparent);
+    margin-bottom: 28px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ff9900;
+    margin-bottom: 14px;
+  }
+
+  ul.bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  ul.bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14.5px;
+    color: #c9dff0;
+    line-height: 1.5;
+  }
+  ul.bullets li .icon {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-top: 1px;
+  }
+  .icon-blue  { background: rgba(0,120,255,0.18); }
+  .icon-green { background: rgba(0,200,120,0.18); }
+  .icon-oran  { background: rgba(255,153,0,0.18); }
+  .icon-purp  { background: rgba(180,100,255,0.18); }
+
+  strong { color: #e8f4ff; font-weight: 600; }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .tech-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    color: #c5daf0;
+    font-weight: 500;
+    transition: border-color 0.2s;
+  }
+  .tech-chip:hover { border-color: rgba(100,180,255,0.4); }
+  .tech-chip .emoji { font-size: 16px; }
+
+  .hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hashtag {
+    font-size: 13px;
+    color: #5ba4d8;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .hashtag:hover { color: #ff9900; }
+
+  .footer-note {
+    margin-top: 22px;
+    font-size: 12px;
+    color: #4d6980;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="badge"><span>🚀</span> Project Showcase</div>
+
+  <h1>Deployed a Scalable <em>WordPress</em> Site on AWS — From Zero to Production!</h1>
+  <p class="subtitle">Built a fully production-grade, auto-scaling WordPress infrastructure on AWS using a LAMP stack, RDS, ALB & Auto Scaling Groups. Here's what I did 👇</p>
+
+  <div class="divider"></div>
+
+  <p class="section-label">⚙️ What I Built</p>
+  <ul class="bullets">
+    <li>
+      <div class="icon icon-blue">🔗</div>
+      <span><strong>SSH into EC2</strong> via MobaXterm using a private key pair — launched an Amazon Linux 2023 instance as the web server.</span>
+    </li>
+    <li>
+      <div class="icon icon-green">🗄️</div>
+      <span><strong>Set up Amazon RDS (MySQL 8.4.7)</strong> — provisioned a managed database, connected it from EC2, created the <code>wordpress</code> DB, user & privileges.</span>
+    </li>
+    <li>
+      <div class="icon icon-oran">🌐</div>
+      <span><strong>Installed Apache (httpd) + PHP 8.4</strong> — configured the full LAMP stack, downloaded and extracted the latest WordPress package.</span>
+    </li>
+    <li>
+      <div class="icon icon-purp">⚡</div>
+      <span><strong>Configured wp-config.php</strong> — wired DB credentials, RDS hostname, and freshly generated auth salts for security.</span>
+    </li>
+    <li>
+      <div class="icon icon-blue">✅</div>
+      <span><strong>Completed WordPress 5-minute install</strong> — site live and running WordPress 6.9.4 on the Twenty Twenty-Five theme.</span>
+    </li>
+    <li>
+      <div class="icon icon-green">⚖️</div>
+      <span><strong>Configured an Application Load Balancer (ALB)</strong> — internet-facing, spanning 2 Availability Zones (ap-south-1a & ap-south-1b) for high availability.</span>
+    </li>
+    <li>
+      <div class="icon icon-oran">📈</div>
+      <span><strong>Set up Auto Scaling Group</strong> — min 2 / max 4 instances using a Launch Template with a custom WordPress AMI. Desired capacity currently at 4.</span>
+    </li>
+    <li>
+      <div class="icon icon-purp">🎯</div>
+      <span><strong>Target Group (wptg)</strong> — 2 registered instances, health checks on HTTP:80, zero unhealthy targets. Production-ready!</span>
+    </li>
+  </ul>
+
+  <p class="section-label">🛠️ Tech Stack</p>
+  <div class="tech-stack">
+    <div class="tech-chip"><span class="emoji">🟠</span> AWS EC2</div>
+    <div class="tech-chip"><span class="emoji">🗄️</span> Amazon RDS</div>
+    <div class="tech-chip"><span class="emoji">⚖️</span> AWS ALB</div>
+    <div class="tech-chip"><span class="emoji">📈</span> Auto Scaling</div>
+    <div class="tech-chip"><span class="emoji">🐧</span> Amazon Linux 2023</div>
+    <div class="tech-chip"><span class="emoji">🔵</span> WordPress</div>
+    <div class="tech-chip"><span class="emoji">🟤</span> MariaDB / MySQL</div>
+    <div class="tech-chip"><span class="emoji">🔴</span> Apache httpd</div>
+    <div class="tech-chip"><span class="emoji">🐘</span> PHP 8.4</div>
+    <div class="tech-chip"><span class="emoji">🖥️</span> MobaXterm SSH</div>
+  </div>
+
+  <div class="hashtags">
+    <span class="hashtag">#AWS</span>
+    <span class="hashtag">#CloudComputing</span>
+    <span class="hashtag">#WordPress</span>
+    <span class="hashtag">#LAMPStack</span>
+    <span class="hashtag">#AmazonRDS</span>
+    <span class="hashtag">#EC2</span>
+    <span class="hashtag">#AutoScaling</span>
+    <span class="hashtag">#LoadBalancer</span>
+    <span class="hashtag">#DevOps</span>
+    <span class="hashtag">#PHP</span>
+    <span class="hashtag">#Apache</span>
+    <span class="hashtag">#Linux</span>
+    <span class="hashtag">#CloudArchitecture</span>
+    <span class="hashtag">#TechProject</span>
+    <span class="hashtag">#AWSCommunity</span>
+    <span class="hashtag">#Infrastructure</span>
+    <span class="hashtag">#SysAdmin</span>
+    <span class="hashtag">#MySQL</span>
+  </div>
+</div>
+
+</body>
+</html>
